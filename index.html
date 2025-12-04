@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiMind - AI Dictionary</title>
+    <meta name="description" content="Personalized AI-powered dictionary with smart learning algorithms">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <h1>LexiMind</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-view="search">
+                    <span class="nav-icon">🔍</span>
+                    <span>Search</span>
+                </button>
+                <button class="nav-item" data-view="learn">
+                    <span class="nav-icon">🧠</span>
+                    <span>Learn</span>
+                </button>
+                <button class="nav-item" data-view="quiz">
+                    <span class="nav-icon">📝</span>
+                    <span>Quiz</span>
+                </button>
+                <button class="nav-item" data-view="favorites">
+                    <span class="nav-icon">⭐</span>
+                    <span>Favorites</span>
+                </button>
+                <button class="nav-item" data-view="history">
+                    <span class="nav-icon">📜</span>
+                    <span>History</span>
+                </button>
+            </nav>
+
+            <div class="stats-card">
+                <h3>Your Progress</h3>
+                <div class="stat-item">
+                    <span class="stat-label">Words Learned</span>
+                    <span class="stat-value" id="wordsLearned">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Quiz Score</span>
+                    <span class="stat-value" id="quizScore">0%</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Streak</span>
+                    <span class="stat-value" id="streak">🔥 0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search View -->
+            <section class="view active" id="searchView">
+                <div class="search-header">
+                    <h2>Discover Words</h2>
+                    <p class="subtitle">Search any word to explore its meaning, pronunciation, and more</p>
+                </div>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="searchInput" placeholder="Type a word..." autocomplete="off">
+                        <button class="voice-btn" id="voiceBtn" title="Voice Search">🎤</button>
+                    </div>
+                    <div class="autocomplete-dropdown" id="autocompleteDropdown"></div>
+                </div>
+
+                <div class="word-of-day" id="wordOfDay">
+                    <div class="wod-header">
+                        <span class="wod-badge">✨ Word of the Day</span>
+                    </div>
+                    <div class="wod-content">
+                        <h3 class="wod-word">Serendipity</h3>
+                        <p class="wod-phonetic">/ˌserənˈdipədē/</p>
+                        <p class="wod-definition">The occurrence of events by chance in a happy way.</p>
+                    </div>
+                </div>
+
+                <div class="result-container" id="resultContainer">
+                    <!-- Results will be dynamically inserted here -->
+                </div>
+            </section>
+
+            <!-- Learn View -->
+            <section class="view" id="learnView">
+                <div class="learn-header">
+                    <h2>Learning Dashboard</h2>
+                    <p class="subtitle">Master vocabulary with spaced repetition</p>
+                </div>
+
+                <div class="learn-stats">
+                    <div class="learn-stat-card">
+                        <div class="learn-stat-icon">📖</div>
+                        <div class="learn-stat-info">
+                            <span class="learn-stat-value" id="totalWords">0</span>
+                            <span class="learn-stat-label">Total Words</span>
+                        </div>
+                    </div>
+                    <div class="learn-stat-card">
+                        <div class="learn-stat-icon">📅</div>
+                        <div class="learn-stat-info">
+                            <span class="learn-stat-value" id="dueToday">0</span>
+                            <span class="learn-stat-label">Due Today</span>
+                        </div>
+                    </div>
+                    <div class="learn-stat-card">
+                        <div class="learn-stat-icon">✅</div>
+                        <div class="learn-stat-info">
+                            <span class="learn-stat-value" id="mastered">0</span>
+                            <span class="learn-stat-label">Mastered</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Words to Review</h3>
+                    <div class="review-cards" id="reviewCards">
+                        <div class="empty-state">
+                            <span class="empty-icon">📚</span>
+                            <p>No words to review yet! Add words from search.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz View -->
+            <section class="view" id="quizView">
+                <div class="quiz-header">
+                    <h2>Vocabulary Quiz</h2>
+                    <p class="subtitle">Test your knowledge</p>
+                </div>
+
+                <div class="quiz-container" id="quizContainer">
+                    <div class="quiz-start" id="quizStart">
+                        <div class="quiz-intro">
+                            <span class="quiz-intro-icon">🎯</span>
+                            <h3>Ready to test your vocabulary?</h3>
+                            <p>Answer questions based on your learned words</p>
+                            <button class="btn-primary" id="startQuizBtn">Start Quiz</button>
+                        </div>
+                    </div>
+
+                    <div class="quiz-active hidden" id="quizActive">
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar">
+                                <div class="quiz-progress-fill" id="quizProgressFill"></div>
+                            </div>
+                            <span class="quiz-progress-text" id="quizProgressText">1/10</span>
+                        </div>
+
+                        <div class="quiz-question-card">
+                            <p class="quiz-question" id="quizQuestion">What is the meaning of "ephemeral"?</p>
+                            <div class="quiz-options" id="quizOptions">
+                                <!-- Options dynamically inserted -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-results hidden" id="quizResults">
+                        <div class="quiz-results-content">
+                            <span class="results-icon" id="resultsIcon">🏆</span>
+                            <h3>Quiz Complete!</h3>
+                            <p class="results-score">You scored <span id="finalScore">8</span>/10</p>
+                            <div class="results-breakdown" id="resultsBreakdown"></div>
+                            <button class="btn-primary" id="retryQuizBtn">Try Again</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Favorites View -->
+            <section class="view" id="favoritesView">
+                <div class="favorites-header">
+                    <h2>⭐ Favorite Words</h2>
+                    <p class="subtitle">Your bookmarked vocabulary</p>
+                </div>
+                <div class="favorites-list" id="favoritesList">
+                    <div class="empty-state">
+                        <span class="empty-icon">⭐</span>
+                        <p>No favorites yet! Click the star on any word to save it.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section class="view" id="historyView">
+                <div class="history-header">
+                    <h2>📜 Search History</h2>
+                    <p class="subtitle">Recently searched words</p>
+                    <button class="btn-secondary" id="clearHistoryBtn">Clear All</button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <span class="empty-icon">🔍</span>
+                        <p>No search history yet. Start exploring!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/algorithms/fuzzySearch.js"></script>
+    <script src="js/algorithms/trie.js"></script>
+    <script src="js/algorithms/spacedRepetition.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/nameMeanings.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
